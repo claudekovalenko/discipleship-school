@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Discipleship School</title>
+  <meta name="description" content="Daily rhythms, prayer, the Word and growth for disciples of Jesus.">
+  <meta name="theme-color" content="#2f3a2c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#today" class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"> Discipleship School</a>
+    <button id="installBtn" class="btn small ghost" hidden>Install</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#today" data-tab="today"><span class="ico">☀</span>Today</a>
+    <a href="#pray" data-tab="pray"><span class="ico">✦</span>Pray</a>
+    <a href="#word" data-tab="word"><span class="ico">❡</span>Word</a>
+    <a href="#pattern" data-tab="pattern"><span class="ico">✚</span>Pattern</a>
+    <a href="#growth" data-tab="growth"><span class="ico">↗</span>Growth</a>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
