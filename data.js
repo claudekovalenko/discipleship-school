@@ -146,23 +146,27 @@ const MARKS = [
   },
   {
     id: 'advance',
-    title: 'Advances practically',
-    tag: 'Doers of the Word',
-    verse: { ref: 'James 1:22', text: 'But be ye doers of the word, and not hearers only, deceiving your own selves.' },
-    summary: 'Discipleship is measured in obedience, not information. The disciple turns every truth into a next step, adds to their faith steadily and keeps pressing forward. Then they help others do the same (2 Timothy 2:2).',
+    title: 'Advances in their sphere',
+    tag: 'Christ central in every field',
+    verse: { ref: 'Colossians 1:18', text: 'That in all things he might have the preeminence.' },
+    summary: 'The disciple does not keep Christ inside church walls. They take ground in their sphere, whether family, business, education, the arts, health, government, the trades or the church. They gain real excellence and influence, and they keep Jesus abundantly central the whole time. Like Joseph and Daniel, they rise in their field without bowing to its idols. They are more than conquerors through Him (Romans 8:37). Success that pushes Christ to the edge is not advance.',
     signs: [
-      'Every study ends in a concrete step',
-      'Growth is visible from month to month',
-      'Is accountable to someone further along',
-      'Is beginning to disciple someone else',
-      'Forgets what is behind and presses on (Philippians 3:13–14)'
+      'Knows the sphere God has placed them in and owns it as a mission field',
+      'Pursues excellence and skill: “ten times better” (Daniel 1:20)',
+      'Gains ground year by year in competence, influence and fruit',
+      'Brings every thought and practice under Christ (2 Corinthians 10:5)',
+      'Refuses compromise that would dethrone Christ, whatever the cost (Daniel 3:18)',
+      'Turns truth into concrete steps: a doer, not only a hearer (James 1:22)',
+      'Raises others up in the same field (2 Timothy 2:2)'
     ],
     practices: [
-      'Take one practical step every day (Today tab)',
-      'Do the weekly review in the Growth tab',
-      'Meet with a mentor, and with someone you are discipling'
+      'Write a vision for your sphere: what does it look like with Christ preeminent? (Growth tab)',
+      'Set two or three goals for the season and take one step a day (Today tab)',
+      'Ask daily: How was Christ central in my work today?',
+      'Find a mentor in your field and someone to pour into',
+      'Review each week: Where did I take ground? Where did I compromise?'
     ],
-    more: ['Philippians 3:13–14', '2 Peter 1:5–8', '2 Timothy 2:2', 'Matthew 7:24']
+    more: ['Romans 8:37', 'Daniel 1:17–20', 'Genesis 39:2–5', '1 Corinthians 10:31', '2 Corinthians 10:5', 'Matthew 6:33', 'Philippians 3:13–14', 'James 1:22']
   }
 ];
 
@@ -197,3 +201,6 @@ const STUDY_PRINCIPLES = [
   ['Christ at the centre', 'Ask how the passage points to Jesus and His gospel (Luke 24:27).'],
   ['Obey', 'Understanding is complete only when it becomes obedience (James 1:22).']
 ];
+
+const SPHERES = ['Family & home', 'Church & ministry', 'Business & enterprise', 'Education', 'Government & law',
+  'Media & communication', 'Arts & entertainment', 'Health & science', 'Trades & craftsmanship', 'Other'];

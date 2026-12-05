@@ -8,13 +8,15 @@ const view = $('#view');
 /* ---------- State ---------- */
 
 const KEY = 'discipleship-school.v1';
-const blank = () => ({ settings: { name: '', hourGoal: 60 }, days: {}, reviews: {}, studies: [], verses: [], timer: null });
+const blank = () => ({ settings: { name: '', hourGoal: 60 }, days: {}, reviews: {}, studies: [], verses: [], timer: null,
+  sphere: { area: '', field: '', vision: '', goals: [] } });
 let S = load();
 
 function load() {
   try {
     const s = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {});
     s.settings = Object.assign(blank().settings, s.settings);
+    s.sphere = Object.assign(blank().sphere, s.sphere);
     return s;
   } catch { return blank(); }
 }
@@ -28,7 +30,7 @@ function weekKey(d = new Date()) { return dayKey(addDays(d, -((d.getDay() + 6) %
 
 function newDay() {
   return { rhythms: {}, prayerMin: 0, word: { passage: '', note: '' }, work: { intent: '', done: false },
-    spirit: { prompting: '', obeyed: false }, salt: '', step: { text: '', done: false } };
+    spirit: { prompting: '', obeyed: false }, salt: '', step: { text: '', christ: '', done: false } };
 }
 function today() { return S.days[dayKey()] ||= newDay(); }
 
@@ -153,9 +155,12 @@ function renderToday() {
     </section>
 
     <section class="card">
-      <div class="row between"><h2>One step forward</h2>${markLink('advance')}</div>
-      <label class="field">One concrete, practical step of obedience today<input type="text" data-path="step.text"></label>
-      <label class="check"><input type="checkbox" data-path="step.done"> Done</label>
+      <div class="row between"><h2>Advance in my field</h2>${markLink('advance')}</div>
+      ${sphereName() ? `<p class="small muted">${esc(sphereName())}${openGoals().length ? ' · Goals: ' + openGoals().map(g => esc(g.text)).join(' · ') : ''}</p>`
+        : `<p class="small"><a href="#growth">Name your sphere and set goals →</a></p>`}
+      <label class="field">Today’s step to take ground<input type="text" data-path="step.text"></label>
+      <label class="field">How will I keep Christ central in it?<input type="text" data-path="step.christ"></label>
+      <label class="check"><input type="checkbox" data-path="step.done"> Done, for His glory</label>
     </section>`;
 
   const refresh = () => {
@@ -456,9 +461,13 @@ function streak() {
   return n;
 }
 
+const sphereName = () => S.sphere.field || S.sphere.area;
+const openGoals = () => S.sphere.goals.filter(g => !g.done);
+
 function renderGrowth() {
   const wk = weekKey();
   const rev = S.reviews[wk] ||= { ratings: {}, grew: '', repent: '', next: '' };
+  const sp = S.sphere;
   const w = stats(7), m = stats(30);
   const days = [...Array(14)].map((_, i) => addDays(new Date(), i - 13));
   const max = Math.max(S.settings.hourGoal, ...days.map(d => S.days[dayKey(d)]?.prayerMin || 0));
@@ -469,6 +478,20 @@ function renderGrowth() {
       <div class="kicker">Growth</div>
       <h1>Pressing on</h1>
       <p class="muted">“Forgetting those things which are behind, and reaching forth unto those things which are before, I press toward the mark.” (Philippians 3:13–14)</p>
+    </section>
+
+    <section class="card" id="sphere">
+      <div class="row between"><h2>My sphere</h2>${markLink('advance')}</div>
+      <p class="muted small">“That in all things he might have the preeminence.” Where has God placed you to take ground?</p>
+      <label class="field">Sphere<select data-path="area"><option value="">Choose…</option>${SPHERES.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+      <label class="field">My specific field or role<input type="text" data-path="field" placeholder="e.g. nurse, software founder, teacher, mother of four"></label>
+      <label class="field">Vision: what does my field look like with Christ preeminent?<textarea data-path="vision"></textarea></label>
+      <h3 style="margin-top:14px">Goals for this season</h3>
+      ${sp.goals.map(g => `<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">
+        <label class="check grow" style="margin:0"><input type="checkbox" data-goal="${g.id}" ${g.done ? 'checked' : ''}> <span style="${g.done ? 'text-decoration:line-through;color:var(--muted)' : ''}">${esc(g.text)}</span></label>
+        <button class="btn small ghost" data-del-goal="${g.id}">✕</button></div>`).join('') || '<p class="small muted">No goals yet. Two or three is plenty.</p>'}
+      <form id="goalForm" class="row" style="margin-top:8px"><input type="text" name="text" required placeholder="e.g. Earn my certification by June" style="margin:0;flex:1">
+        <button class="btn small">Add</button></form>
     </section>
 
     <section class="card">
@@ -492,6 +515,7 @@ function renderGrowth() {
         <div style="margin-top:12px"><div class="row between small"><a href="#pattern/${mk.id}"><b>${esc(mk.title)}</b></a></div>
           <div class="rating" data-mark="${mk.id}">${[1, 2, 3, 4, 5].map(n => `<button class="${rev.ratings[mk.id] === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div></div>`).join('')}
       <label class="field">Where did I grow this week?<textarea data-path="grew"></textarea></label>
+      <label class="field">Where did I take ground in my field? Was Christ central?<textarea data-path="field"></textarea></label>
       <label class="field">Where must I repent or adjust?<textarea data-path="repent"></textarea></label>
       <label class="field">My practical step for next week<textarea data-path="next"></textarea></label>
     </section>
@@ -499,7 +523,7 @@ function renderGrowth() {
     ${past.length ? `<section class="card"><h2>Past reviews</h2>${past.map(k => { const r = S.reviews[k]; const vals = Object.values(r.ratings);
       return `<details><summary>Week of ${esc(k)} <span class="muted small">· avg ${(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)}</span></summary>
         <ul class="small">${MARKS.map(mk => `<li>${esc(mk.title)}: <b>${r.ratings[mk.id] || '–'}</b></li>`).join('')}</ul>
-        ${r.grew ? `<p class="small"><b>Grew:</b> ${esc(r.grew)}</p>` : ''}${r.repent ? `<p class="small"><b>Adjust:</b> ${esc(r.repent)}</p>` : ''}${r.next ? `<p class="small"><b>Next:</b> ${esc(r.next)}</p>` : ''}
+        ${r.grew ? `<p class="small"><b>Grew:</b> ${esc(r.grew)}</p>` : ''}${r.repent ? `<p class="small"><b>Adjust:</b> ${esc(r.repent)}</p>` : ''}${r.field ? `<p class="small"><b>Field:</b> ${esc(r.field)}</p>` : ''}${r.next ? `<p class="small"><b>Next:</b> ${esc(r.next)}</p>` : ''}
       </details>`; }).join('')}</section>` : ''}
 
     <section class="card">
@@ -514,7 +538,11 @@ function renderGrowth() {
       </div>
     </section>`;
 
-  bind(view, rev);
+  bind($('#sphere'), sp);
+  $$('section:not(#sphere)', view).forEach(sec => bind(sec, rev));
+  $('#goalForm').onsubmit = e => { e.preventDefault(); sp.goals.push({ id: Date.now(), text: e.target.text.value.trim(), done: false }); save(); renderGrowth(); };
+  $$('[data-goal]').forEach(c => c.onchange = () => { sp.goals.find(g => g.id == c.dataset.goal).done = c.checked; save(); renderGrowth(); });
+  $$('[data-del-goal]').forEach(b => b.onclick = () => { sp.goals = S.sphere.goals = sp.goals.filter(g => g.id != b.dataset.delGoal); save(); renderGrowth(); });
   $$('.rating').forEach(g => $$('button', g).forEach(b => b.onclick = () => {
     rev.ratings[g.dataset.mark] = Number(b.dataset.n); save();
     $$('button', g).forEach(x => x.classList.toggle('on', x === b));
